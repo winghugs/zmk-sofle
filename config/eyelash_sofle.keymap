@@ -5,11 +5,10 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
-#include <dt-bindings/zmk/outputs.h>
 
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
@@ -27,14 +26,16 @@
     trigger-period-ms = <16>;
 };
 
-
 / {
-
     scroll_encoder: scroll_encoder {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+
         tap-ms = <100>;
+    };
+
+    behaviors {
     };
 
     keymap {
@@ -42,41 +43,39 @@
 
         layer0 {
             bindings = <
-&kp GRAVE	&kp N1			&kp N2     	&kp N3        &kp N4  	&kp N5 			&kp UP_ARROW     &kp N6	&kp N7 	&kp N8     	&kp N9           	&kp N0      		&kp BACKSPACE
-&kp SQT     &kp Q      		&kp W      	&kp E         &kp R   	&kp T  			&kp DOWN_ARROW   &kp Y 	&kp U  	&kp I      	&kp O            	&kp P            	&kp EQUAL
-&kp ESC     &kp A      		&kp S      	&kp D         &kp F   	&kp G  			&kp LEFT_ARROW   &kp H	&kp J  	&kp K      	&kp L            	&kp SEMI    		&kp ENTER
-&kp LSHFT   &kp Z      		&kp X      	&kp C         &kp V   	&kp B  	 	    &kp RIGHT_ARROW  &kp N	&kp M  	&kp COMMA	&kp DOT          	&kp FSLH    		&mt RSHIFT BSLH
-&kp C_MUTE  &kp LCTRL		&kp LALT	&kp LEFT_GUI  &kp SPACE	&kp TAB 	    &kp ENTER        &mo 1	&mo 2	&kp MINUS   &kp LBKT			&kp RBKT	
+&kp ESC           &kp N1        &kp N2  &kp N3        &kp N4  &kp N5       &none              &kp N6     &kp N7  &kp N8     &kp N9      &kp N0         &kp BACKSPACE
+&kp TAB           &kp Q         &kp W   &kp E         &kp R   &kp T        &kp LS(LA(LC(A)))  &kp Y      &kp U   &kp I      &kp O       &kp P          &kp SINGLE_QUOTE
+&kp LEFT_SHIFT    &kp A         &kp S   &kp D         &kp F   &kp G        &none              &kp H      &kp J   &kp K      &kp L       &kp RA(COMMA)  &kp TILDE
+&kp LEFT_CONTROL  &kp Z         &kp X   &kp C         &kp V   &kp B        &kp LS(LA(LC(Z)))  &kp N      &kp M   &kp COMMA  &kp DOT     &kp SEMICOLON  &kp ENTER
+&kp C_MUTE        &kp LEFT_WIN  &none   &kp LEFT_ALT  &mo 1   &kp SPACE    &none              &kp SPACE  &mo 2   &none      &kp DELETE  &kp CAPSLOCK
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
             display-name = "Main";
         };
 
-		layer_1 {
+        layer_1 {
             bindings = <
-&kp GRAVE   &kp F1           &kp F2          &kp F3           &kp F4           &kp F5             &kp PG_UP     &kp F6           &kp F7           &kp F8      &kp F9     &kp F10           &kp DELETE
-&trans      &trans   	     &trans          &mkp RCLK        &mkp MCLK        &mkp LCLK          &kp PG_DN     &trans           &kp N7           &kp N8      &kp N9     &kp F11           &kp F12
-&trans      &trans	         &trans          &trans           &trans           &mkp MB5           &kp HOME   	&trans 	         &kp N4           &kp N5      &kp N6     &trans   		   &trans
-&trans      &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &rgb_ug RGB_SPI    &kp END		&kp INS  		 &kp N1           &kp N2      &kp N3     &trans            &trans
-&kp C_MUTE  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD &trans           &trans           &trans             &trans        &trans           &trans           &kp N0      &kp DOT    &kp ENTER
+&kp F1            &kp F2           &kp F3                             &kp F4           &kp F5           &kp F6             &none   &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+&kp TAB           &trans           &trans                             &none            &none            &none              &none   &trans  &none   &none   &none    &none    &none
+&kp LEFT_SHIFT    &trans           &trans                             &trans           &trans           &none              &none   &trans  &none   &none   &none    &trans   &kp CARET
+&kp LEFT_CONTROL  &none            &none                              &rgb_ug RGB_SAI  &rgb_ug RGB_SPI  &rgb_ug RGB_SAD    &none   &none   &none   &none   &none    &trans   &trans
+&kp C_MUTE        &rgb_ug RGB_TOG  &rgb_ug RGB_COLOR_HSB(309,100,17)  &rgb_ug RGB_EFF  &trans           &trans             &trans  &trans  &trans  &none   &none    &none
             >;
 
             display-name = "NumFn";
-            sensor-bindings = <&scroll_encoder>;
         };
 
         layer_2 {
             bindings = <
-&kp TILDE  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &mmv MOVE_UP     &kp F6  &kp F7  &kp F8      &kp F9     &kp F10      &trans
-&trans     &bt BT_CLR    &bt BT_CLR_ALL  &mkp RCLK     &mkp MCLK     &mkp LCLK       &mmv MOVE_DOWN   &trans  &trans  &kp UP_ARROW     &kp F12    &kp UNDER    &kp PLUS
-&trans     &out OUT_USB  &out OUT_BLE    &trans        &trans        &trans          &mmv MOVE_LEFT   &trans  &kp LEFT_ARROW  &kp DOWN_ARROW      &kp RIGHT_ARROW     &kp LBRC     &kp RBRC
-&trans     &sys_reset    &trans          &bootloader   &trans        &trans          &mmv MOVE_RIGHT  &trans  &trans  &sys_reset  &soft_off  &bootloader  &trans
-&trans     &trans        &trans          &trans        &trans        &trans          &mkp LCLK        &trans  &trans  &trans      &trans     &trans
+&kp GRAVE         &bt BT_SEL 0  &bt BT_SEL 1      &bt BT_SEL 2       &bt BT_CLR            &bt BT_CLR_ALL    &none         &none           &none           &none            &none  &none        &none
+&kp TAB           &none         &kp QMARK         &kp SLASH          &kp NON_US_BACKSLASH  &none             &out OUT_TOG  &none           &kp UP_ARROW    &none            &none  &none        &none
+&kp LEFT_SHIFT    &none         &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp MINUS             &kp EQUAL         &none         &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none        &none
+&kp LEFT_CONTROL  &sys_reset    &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &none                 &none             &out OUT_BLE  &none           &none           &none            &none  &bootloader  &none
+&none             &none         &none             &none              &none                 &none             &none         &none           &none           &none            &none  &none
             >;
-			
-			display-name = "System";
-            sensor-bindings = <&scroll_encoder>;
+
+            display-name = "System";
         };
     };
 };
